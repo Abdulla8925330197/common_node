@@ -1,0 +1,22 @@
+BEGIN TRY
+
+BEGIN TRAN;
+
+-- AlterTable
+ALTER TABLE [dbo].[WorkItem] ADD [Category] NVARCHAR(1000) NOT NULL CONSTRAINT [WorkItem_Category_df] DEFAULT 'System',
+[Dependency] NVARCHAR(1000) NOT NULL CONSTRAINT [WorkItem_Dependency_df] DEFAULT 'Status',
+[Responsible] NVARCHAR(1000) NOT NULL CONSTRAINT [WorkItem_Responsible_df] DEFAULT 'Planner',
+[TriggerEvent] NVARCHAR(1000) NOT NULL CONSTRAINT [WorkItem_TriggerEvent_df] DEFAULT 'Email';
+
+COMMIT TRAN;
+
+END TRY
+BEGIN CATCH
+
+IF @@TRANCOUNT > 0
+BEGIN
+    ROLLBACK TRAN;
+END;
+THROW
+
+END CATCH

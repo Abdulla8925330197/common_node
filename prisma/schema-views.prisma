@@ -1,0 +1,49 @@
+// View models for hierarchy - Add these to your main schema.prisma file
+// Note: These are read-only models mapped to database views
+
+model vwAccessModuleHierarchy {
+  id                           Int       @map("ID")
+  parentId                     Int?      @map("ParentID")
+  name                         String    @map("Name") @db.VarChar(255)
+  urn                          String    @map("URN") @db.VarChar(500)
+  state                        String    @map("State") @db.VarChar(20)
+  displayOrder                 Int       @map("DisplayOrder")
+  icon                         String?   @map("Icon") @db.VarChar(100)
+  path                         String?   @map("Path") @db.VarChar(500)
+  type                         String    @map("Type") @db.VarChar(20)
+  description                  String?   @map("Description") @db.VarChar(1000)
+  deletedAt                    DateTime? @map("DeletedAt")
+  level                        Int       @map("Level")
+  hierarchyPath                String    @map("HierarchyPath") @db.VarChar(Max)
+  namePath                     String    @map("NamePath") @db.VarChar(Max)
+  
+  @@id([id])
+  @@map("vw_AccessModuleHierarchy")
+}
+
+model vwAccessModuleWithPlacements {
+  id                              Int       @map("ID")
+  parentId                        Int?      @map("ParentID")
+  name                            String    @map("Name") @db.VarChar(255)
+  urn                             String    @map("URN") @db.VarChar(500)
+  state                           String    @map("State") @db.VarChar(20)
+  displayOrder                    Int       @map("DisplayOrder")
+  icon                            String?   @map("Icon") @db.VarChar(100)
+  path                            String?   @map("Path") @db.VarChar(500)
+  type                            String    @map("Type") @db.VarChar(20)
+  description                     String?   @map("Description") @db.VarChar(1000)
+  createdAt                       DateTime  @map("CreatedAt")
+  createdBy                       Int       @map("CreatedBy")
+  updatedAt                       DateTime  @map("UpdatedAt")
+  updatedBy                       Int       @map("UpdatedBy")
+  deletedAt                       DateTime? @map("DeletedAt")
+  deletedBy                       Int?      @map("DeletedBy")
+  childrenDisplayLayoutType       String?   @map("ChildrenDisplayLayoutType") @db.VarChar(20)
+  childrenDisplayLayoutModel      String?   @map("ChildrenDisplayLayoutModel") @db.NVarChar(Max)
+  featureGroupDisplayLayoutType   String?   @map("FeatureGroupDisplayLayoutType") @db.VarChar(20)
+  featureGroupDisplayLayoutModel  String?   @map("FeatureGroupDisplayLayoutModel") @db.NVarChar(Max)
+  placements                      String?   @map("Placements") @db.VarChar(Max)
+  
+  @@id([id])
+  @@map("vw_AccessModuleWithPlacements")
+}
